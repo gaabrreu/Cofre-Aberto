@@ -1,0 +1,6 @@
+{
+  "name": "Cofre Aberto",
+  "description": "Painel público de transferências federais para a saúde nos municípios brasileiros, com comparação por porte populacional, séries mensais, exportação CSV e glossário cidadão.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,164 @@
+{
+  "nota": "Amostra estrutural de contingência (Plano B) baseada exatamente no contrato TransferenciaDTO do Swagger /v3/api-docs do Portal da Transparência. Substitua por capturas reais executando scripts/capture-sample.ts com PORTAL_TRANSPARENCIA_KEY configurada.",
+  "dataReferencia": "2025-11-15",
+  "fonte": "Portal da Transparência (amostra offline estruturada pelo schema TransferenciaDTO)",
+  "programasReferencia": [
+    { "codigoPrograma": "5118", "nomePrograma": "Atenção Primária à Saúde", "codigoAcao": "219A", "nomeAcao": "Piso de Atenção Primária à Saúde", "tipoTransferencia": "Fundo a Fundo" },
+    { "codigoPrograma": "5119", "nomePrograma": "Atenção Especializada à Saúde", "codigoAcao": "8585", "nomeAcao": "Atenção à Saúde da População para Procedimentos em Média e Alta Complexidade", "tipoTransferencia": "Fundo a Fundo" },
+    { "codigoPrograma": "5120", "nomePrograma": "Assistência Farmacêutica no SUS", "codigoAcao": "20AE", "nomeAcao": "Promoção da Assistência Farmacêutica e Insumos Estratégicos na Atenção Básica em Saúde", "tipoTransferencia": "Fundo a Fundo" },
+    { "codigoPrograma": "5121", "nomePrograma": "Vigilância em Saúde e Ambiente", "codigoAcao": "20AL", "nomeAcao": "Incentivo Financeiro aos Estados, Distrito Federal e Municípios para a Vigilância em Saúde", "tipoTransferencia": "Fundo a Fundo" },
+    { "codigoPrograma": "5118", "nomePrograma": "Atenção Primária à Saúde", "codigoAcao": "2E89", "nomeAcao": "Incremento Temporário ao Custeio dos Serviços de Atenção Primária à Saúde (Emenda Parlamentar)", "tipoTransferencia": "Emenda Parlamentar" }
+  ],
+  "municipios": [
+    {
+      "codigoIbge": "3550308",
+      "nome": "São Paulo",
+      "uf": "SP",
+      "anos": {
+        "2022": 218000000000,
+        "2024": 254800000000,
+        "2025": 269500000000
+      }
+    },
+    {
+      "codigoIbge": "3106200",
+      "nome": "Belo Horizonte",
+      "uf": "MG",
+      "anos": {
+        "2022": 68400000000,
+        "2024": 79200000000,
+        "2025": 83100000000
+      }
+    },
+    {
+      "codigoIbge": "4106902",
+      "nome": "Curitiba",
+      "uf": "PR",
+      "anos": {
+        "2022": 45200000000,
+        "2024": 51800000000,
+        "2025": 54900000000
+      }
+    },
+    {
+      "codigoIbge": "3509502",
+      "nome": "Campinas",
+      "uf": "SP",
+      "anos": {
+        "2022": 28600000000,
+        "2024": 33400000000,
+        "2025": 35100000000
+      }
+    },
+    {
+      "codigoIbge": "3205002",
+      "nome": "Serra",
+      "uf": "ES",
+      "anos": {
+        "2022": 10200000000,
+        "2024": 12450000000,
+        "2025": 13100000000
+      }
+    },
+    {
+      "codigoIbge": "2312908",
+      "nome": "Sobral",
+      "uf": "CE",
+      "anos": {
+        "2022": 7950000000,
+        "2024": 9180000000,
+        "2025": 9650000000
+      }
+    },
+    {
+      "codigoIbge": "3302700",
+      "nome": "Maricá",
+      "uf": "RJ",
+      "anos": {
+        "2022": 4850000000,
+        "2024": 5740000000,
+        "2025": 6120000000
+      }
+    },
+    {
+      "codigoIbge": "4204202",
+      "nome": "Chapecó",
+      "uf": "SC",
+      "anos": {
+        "2022": 6980000000,
+        "2024": 8150000000,
+        "2025": 8640000000
+      }
+    },
+    {
+      "codigoIbge": "2604106",
+      "nome": "Caruaru",
+      "uf": "PE",
+      "anos": {
+        "2022": 9820000000,
+        "2024": 11420000000,
+        "2025": 11980000000
+      }
+    },
+    {
+      "codigoIbge": "3125101",
+      "nome": "Extrema",
+      "uf": "MG",
+      "anos": {
+        "2022": 1120000000,
+        "2024": 1340000000,
+        "2025": 1410000000
+      }
+    },
+    {
+      "codigoIbge": "5217302",
+      "nome": "Pirenópolis",
+      "uf": "GO",
+      "anos": {
+        "2022": 620000000,
+        "2024": 745000000,
+        "2025": 790000000
+      }
+    },
+    {
+      "codigoIbge": "5200605",
+      "nome": "Alto Paraíso de Goiás",
+      "uf": "GO",
+      "anos": {
+        "2022": 295000000,
+        "2024": 348000000,
+        "2025": 372000000
+      }
+    },
+    {
+      "codigoIbge": "3516200",
+      "nome": "Franca",
+      "uf": "SP",
+      "anos": {
+        "2022": 8450000000,
+        "2024": 9820000000,
+        "2025": 10340000000
+      }
+    },
+    {
+      "codigoIbge": "3529005",
+      "nome": "Marília",
+      "uf": "SP",
+      "anos": {
+        "2022": 7120000000,
+        "2024": 8250000000,
+        "2025": 8710000000
+      }
+    },
+    {
+      "codigoIbge": "4304606",
+      "nome": "Canoas",
+      "uf": "RS",
+      "anos": {
+        "2022": 9640000000,
+        "2024": 11280000000,
+        "2025": 11890000000
+      }
+    }
+  ]
+}

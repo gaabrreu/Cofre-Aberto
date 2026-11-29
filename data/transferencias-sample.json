@@ -1,15 +1,25 @@
 {
-  "nota": "Amostra estrutural de contingência (Plano B) baseada exatamente no contrato TransferenciaDTO do Swagger /v3/api-docs do Portal da Transparência. Substitua por capturas reais executando scripts/capture-sample.ts com PORTAL_TRANSPARENCIA_KEY configurada.",
-  "dataReferencia": "2025-11-15",
-  "fonte": "Portal da Transparência (amostra offline estruturada pelo schema TransferenciaDTO)",
+  "nota": "Amostra de contingência (Plano B) integrada com capturas reais do Portal da Transparência em data/captura-real-amostras.json. Use scripts/capture-sample.ts para capturar novos municípios/meses.",
+  "dataReferencia": "2026-11-29",
+  "fonte": "Portal da Transparência (amostra offline com capturas reais de referência)",
   "programasReferencia": [
-    { "codigoPrograma": "5118", "nomePrograma": "Atenção Primária à Saúde", "codigoAcao": "219A", "nomeAcao": "Piso de Atenção Primária à Saúde", "tipoTransferencia": "Fundo a Fundo" },
-    { "codigoPrograma": "5119", "nomePrograma": "Atenção Especializada à Saúde", "codigoAcao": "8585", "nomeAcao": "Atenção à Saúde da População para Procedimentos em Média e Alta Complexidade", "tipoTransferencia": "Fundo a Fundo" },
-    { "codigoPrograma": "5120", "nomePrograma": "Assistência Farmacêutica no SUS", "codigoAcao": "20AE", "nomeAcao": "Promoção da Assistência Farmacêutica e Insumos Estratégicos na Atenção Básica em Saúde", "tipoTransferencia": "Fundo a Fundo" },
-    { "codigoPrograma": "5121", "nomePrograma": "Vigilância em Saúde e Ambiente", "codigoAcao": "20AL", "nomeAcao": "Incentivo Financeiro aos Estados, Distrito Federal e Municípios para a Vigilância em Saúde", "tipoTransferencia": "Fundo a Fundo" },
-    { "codigoPrograma": "5118", "nomePrograma": "Atenção Primária à Saúde", "codigoAcao": "2E89", "nomeAcao": "Incremento Temporário ao Custeio dos Serviços de Atenção Primária à Saúde (Emenda Parlamentar)", "tipoTransferencia": "Emenda Parlamentar" }
+    { "codigoPrograma": "5118", "nomePrograma": "Atenção Especializada à Saúde", "codigoAcao": "8585", "nomeAcao": "Atenção à Saúde da População para Procedimentos em Média e Alta Complexidade", "tipoTransferencia": "Legais, Voluntárias e Específicas" },
+    { "codigoPrograma": "5119", "nomePrograma": "Atenção Primária à Saúde", "codigoAcao": "219A", "nomeAcao": "Piso de Atenção Primária à Saúde", "tipoTransferencia": "Legais, Voluntárias e Específicas" },
+    { "codigoPrograma": "5117", "nomePrograma": "Qualificação da Assistência Farmacêutica no SUS", "codigoAcao": "20AE", "nomeAcao": "Promoção da Assistência Farmacêutica e Insumos Estratégicos na Atenção Básica em Saúde", "tipoTransferencia": "Legais, Voluntárias e Específicas" },
+    { "codigoPrograma": "5123", "nomePrograma": "Vigilância em Saúde e Ambiente", "codigoAcao": "20AL", "nomeAcao": "Apoio aos Estados, Distrito Federal e Municípios para a Vigilância em Saúde", "tipoTransferencia": "Legais, Voluntárias e Específicas" },
+    { "codigoPrograma": "5119", "nomePrograma": "Atenção Primária à Saúde", "codigoAcao": "2E89", "nomeAcao": "Incremento Temporário ao Custeio dos Serviços de Atenção Primária à Saúde (Emenda Parlamentar)", "tipoTransferencia": "Legais, Voluntárias e Específicas" }
   ],
   "municipios": [
+    {
+      "codigoIbge": "3304557",
+      "nome": "Rio de Janeiro",
+      "uf": "RJ",
+      "anos": {
+        "2019": 155183861201,
+        "2024": 248042399161,
+        "2025": 267902356890
+      }
+    },
     {
       "codigoIbge": "3550308",
       "nome": "São Paulo",
@@ -45,9 +55,19 @@
       "nome": "Campinas",
       "uf": "SP",
       "anos": {
-        "2022": 28600000000,
-        "2024": 33400000000,
-        "2025": 35100000000
+        "2019": 35608781833,
+        "2022": 41200000000,
+        "2024": 47926909089,
+        "2025": 53309356541
+      }
+    },
+    {
+      "codigoIbge": "4303806",
+      "nome": "Campinas do Sul",
+      "uf": "RS",
+      "anos": {
+        "2022": 215172902,
+        "2024": 257562858
       }
     },
     {

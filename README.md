@@ -6,7 +6,7 @@ Painel público para conselheiros de saúde, vereadores, imprensa e cidadãos ac
 
 ## 1. Problema
 
-Os dados de repasses federais para a saúde são públicos, mas ficam dispersos entre consultas mensais do Portal da Transparência e tabelas demográficas do IBGE, dificultando a leitura rápida por quem fiscaliza políticas locais de saúde. O **Cofre Aberto** centraliza esses dados em uma interface acessível (WCAG AA, navegação por teclado, mobile-first), protegendo a chave da API exclusivamente no servidor Node e armazenando os resultados em banco SQLite com cache de 24 horas.
+Os dados de repasses federais para a saúde são públicos, mas ficam dispersos entre consultas mensais do Portal da Transparência e tabelas demográficas do IBGE, dificultando a leitura rápida por quem fiscaliza políticas locais de saúde. O **Cofre Aberto** centraliza esses dados em uma interface acessível (WCAG AA, navegação por teclado, mobile-first), protegendo a chave da API exclusivamente no servidor Node e armazenando os resultados em banco relacional (Cloud SQL PostgreSQL ou SQLite local) com cache de 24 horas.
 
 ---
 
@@ -136,10 +136,10 @@ municipios (PK: codigo_ibge)
 ## 5. Decisões de Arquitetura e Limitações Conhecidas
 
 - **Chave protegida no servidor:** `PORTAL_TRANSPARENCIA_KEY` nunca é prefixada com `VITE_`, não aparece no bundle do navegador e nunca vai para o repositório (`.env*` está no `.gitignore`).
-- **Cache de 24 horas e tratamento de limite (HTTP 429):** a API da CGU limita a 400 req/min (diurno) e 700 req/min (00h–06h). O servidor faz cache por `(codigo_ibge, ano)` por 24h no SQLite e exibe mensagem amigável caso o limite seja atingido.
+- **Cache de 24 horas e tratamento de limite (HTTP 429):** a API da CGU limita a 400 req/min (diurno) e 700 req/min (00h–06h). O servidor faz cache por `(codigo_ibge, ano)` por 24h no banco de dados (Cloud SQL PostgreSQL em nuvem ou SQLite localmente) e exibe mensagem amigável caso o limite seja atingido.
 - **Filtro de Saúde no servidor:** o endpoint `/despesas/transferencias` não aceita parâmetro `funcao` na query; o servidor consulta os 12 meses (`AAAAMM`) e filtra `funcao.codigo === "10"` (Saúde).
 - **População de 2022 e 2023:** o agregado `6579` do IBGE não possui os anos `2022` e `2023`. Para ambos os anos o sistema utiliza os dados oficiais do **Censo Demográfico 2022** (agregado `4714`, variável `93`), indicando a referência na interface.
-- **Plano B (modo offline):** se `PORTAL_TRANSPARENCIA_KEY` estiver ausente ou a API externa falhar, o sistema utiliza as amostras reais do IBGE e a estrutura de contingência em `data/transferencias-sample.json`, exibindo o banner `"Dados de <data> (modo offline)"`.
+- **Plano B (modo offline):** se `PORTAL_TRANSPARENCIA_KEY` estiver ausente ou a API externa falhar, o sistema utiliza as amostras reais do IBGE, as capturas reais armazenadas em `data/captura-real-amostras.json` e a contingência em `data/transferencias-sample.json`, exibindo o banner `"Dados de <data> (modo offline)"`.
 - **Privacidade:** sem login, sem cookies de rastreio, sem analytics e sem coleta/armazenamento de dados pessoais.
 
 ---

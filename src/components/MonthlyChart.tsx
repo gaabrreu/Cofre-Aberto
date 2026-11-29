@@ -162,7 +162,7 @@ export function MonthlyChart({ serieMensal, ano, municipioNome }: MonthlyChartPr
                     onMouseLeave={() => setMesFocado(null)}
                     onFocus={() => setMesFocado(item)}
                     onBlur={() => setMesFocado(null)}
-                    className="cursor-pointer outline-none"
+                    className="cursor-pointer focus-visible:outline-2 focus-visible:outline-teal-900"
                   >
                     <rect
                       x={x}
@@ -171,6 +171,8 @@ export function MonthlyChart({ serieMensal, ano, municipioNome }: MonthlyChartPr
                       height={alturaBarra}
                       rx={4}
                       fill={ativo ? '#0f766e' : '#0d9488'}
+                      stroke={ativo ? '#0f172a' : 'transparent'}
+                      strokeWidth={ativo ? 2 : 0}
                       opacity={ativo ? 1 : 0.85}
                     />
                     <text

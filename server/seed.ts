@@ -55,6 +55,22 @@ export function construirRegistrosOfflineParaMunicipio(
   ano: number,
   populacaoEstimada: number | null,
 ): { registros: TransferenciaRegistro[]; dataReferencia: string; ehMunicipioAmostra: boolean } {
+  const realPath = path.resolve(process.cwd(), 'data/captura-real-amostras.json');
+  if (fs.existsSync(realPath)) {
+    const realFile = JSON.parse(fs.readFileSync(realPath, 'utf-8')) as {
+      dataReferencia: string;
+      capturas?: Record<string, { dataCaptura?: string; registros: TransferenciaRegistro[] }>;
+    };
+    const captura = realFile.capturas?.[`${codigoIbge}-${ano}`];
+    if (captura && Array.isArray(captura.registros) && captura.registros.length > 0) {
+      return {
+        registros: captura.registros,
+        dataReferencia: captura.dataCaptura || realFile.dataReferencia,
+        ehMunicipioAmostra: true,
+      };
+    }
+  }
+
   const samplePath = path.resolve(process.cwd(), 'data/transferencias-sample.json');
   const sample = JSON.parse(fs.readFileSync(samplePath, 'utf-8')) as TransferenciasSampleArquivo;
 

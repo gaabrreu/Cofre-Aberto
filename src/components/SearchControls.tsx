@@ -26,6 +26,8 @@ export function SearchControls({
   const [sugestoes, setSugestoes] = useState<MunicipioResumo[]>([]);
   const [aberto, setAberto] = useState(false);
   const [indiceAtivo, setIndiceAtivo] = useState(-1);
+  const [buscandoMunicipios, setBuscandoMunicipios] = useState(false);
+  const [erroBuscaMunicipios, setErroBuscaMunicipios] = useState<string | null>(null);
   const [municipioPendente, setMunicipioPendente] = useState<MunicipioResumo>(municipioSelecionado);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,15 +55,23 @@ export function SearchControls({
     const controller = new AbortController();
     const qLimpo = termo.replace(/\s*\([A-Z]{2}\)\s*$/, '').trim();
     const timer = setTimeout(async () => {
+      setBuscandoMunicipios(true);
+      setErroBuscaMunicipios(null);
       try {
         const res = await fetch(`/api/municipios?q=${encodeURIComponent(qLimpo)}`, {
           signal: controller.signal,
         });
-        if (!res.ok) return;
+        if (!res.ok) {
+          throw new Error('Não foi possível buscar municípios.');
+        }
         const data = (await res.json()) as { municipios: MunicipioResumo[] };
         setSugestoes(data.municipios || []);
-      } catch {
-        // Ignora abortamento ao digitar rapidamente
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') {
+          setErroBuscaMunicipios('Não foi possível consultar a lista de municípios.');
+        }
+      } finally {
+        setBuscandoMunicipios(false);
       }
     }, 150);
 
@@ -157,37 +167,51 @@ export function SearchControls({
             />
           </div>
 
-          {aberto && sugestoes.length > 0 && (
+          {aberto && (
             <ul
               id={listboxId}
               role="listbox"
               aria-label="Sugestões de municípios"
               className="absolute z-30 mt-1.5 w-full max-h-64 overflow-y-auto bg-white border border-slate-300 rounded-lg shadow-lg divide-y divide-slate-100"
             >
-              {sugestoes.map((mun, idx) => {
-                const ativo = idx === indiceAtivo;
-                return (
-                  <li
-                    key={mun.codigoIbge}
-                    id={`${listboxId}-opt-${idx}`}
-                    role="option"
-                    aria-selected={ativo || mun.codigoIbge === municipioPendente.codigoIbge}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => selecionarSugestao(mun)}
-                      className={`w-full text-left px-4 py-2.5 text-sm flex items-center justify-between gap-3 transition-colors ${
-                        ativo ? 'bg-teal-50 text-teal-900 font-medium' : 'text-slate-800 hover:bg-slate-50'
-                      }`}
+              {buscandoMunicipios && sugestoes.length === 0 ? (
+                <li className="px-4 py-3 text-sm text-slate-600" role="status">
+                  Buscando municípios...
+                </li>
+              ) : erroBuscaMunicipios ? (
+                <li className="px-4 py-3 text-sm text-red-800" role="alert">
+                  {erroBuscaMunicipios}
+                </li>
+              ) : sugestoes.length === 0 ? (
+                <li className="px-4 py-3 text-sm text-slate-600" role="status">
+                  Nenhum município encontrado para &ldquo;{termo}&rdquo;.
+                </li>
+              ) : (
+                sugestoes.map((mun, idx) => {
+                  const ativo = idx === indiceAtivo;
+                  return (
+                    <li
+                      key={mun.codigoIbge}
+                      id={`${listboxId}-opt-${idx}`}
+                      role="option"
+                      aria-selected={ativo || mun.codigoIbge === municipioPendente.codigoIbge}
                     >
-                      <span>
-                        {mun.nome} <span className="text-slate-500">({mun.uf})</span>
-                      </span>
-                      <span className="font-mono-num text-xs text-slate-500">IBGE {mun.codigoIbge}</span>
-                    </button>
-                  </li>
-                );
-              })}
+                      <button
+                        type="button"
+                        onClick={() => selecionarSugestao(mun)}
+                        className={`w-full text-left px-4 py-2.5 text-sm flex items-center justify-between gap-3 transition-colors ${
+                          ativo ? 'bg-teal-50 text-teal-900 font-medium' : 'text-slate-800 hover:bg-slate-50'
+                        }`}
+                      >
+                        <span>
+                          {mun.nome} <span className="text-slate-500">({mun.uf})</span>
+                        </span>
+                        <span className="font-mono-num text-xs text-slate-500">IBGE {mun.codigoIbge}</span>
+                      </button>
+                    </li>
+                  );
+                })
+              )}
             </ul>
           )}
         </div>

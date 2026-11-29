@@ -64,7 +64,7 @@ export default function App() {
 
   const textoFonte = dados
     ? `Fonte: ${dados.fonteDados}, atualizado em ${formatarDataPtBr(dados.atualizadoEm)}`
-    : 'Fonte: Portal da Transparência (CGU) e IBGE';
+    : 'Fonte: Portal da Transparência (CGU) e IBGE, atualizado em 29/11/2026';
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">

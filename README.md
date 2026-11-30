@@ -143,3 +143,88 @@ municipios (PK: codigo_ibge)
 - **Privacidade:** sem login, sem cookies de rastreio, sem analytics e sem coleta/armazenamento de dados pessoais.
 
 ---
+
+## 6. Prompts Utilizados na Conversa
+
+Registro cronológico dos prompts enviados durante o desenvolvimento e validação do projeto:
+
+1. **Prompt inicial (especificação do sistema):**
+   ```text
+   PAPEL E MODO DE TRABALHO
+   Você é um engenheiro full-stack sênior ajudando uma dupla de estudantes de
+   Programação Web.
+   Antes de escrever código: (1) liste suas suposições; (2) teste cada endpoint
+   ou arquivo de dados informado e mostre a resposta real (status e campos
+   principais); (3) se algo não existir ou falhar, PARE e me avise. Não invente
+   endpoints, campos ou dados.
+   Trabalhe em etapas pequenas e explique cada arquivo criado em 2 linhas, para
+   que os estudantes consigam defender o código.
+   REGRAS GERAIS
+   - Português do Brasil, mobile first, acessível: contraste AA, rótulos nos
+   campos, foco visível, navegação completa por teclado, alternativa em texto
+   para gráficos e mapas. Nunca usar só cor para indicar nível.
+   - Plano B: guardar amostras reais em data/ e usá-las quando a fonte falhar,
+   com o aviso visível "Dados de <data> (modo offline)".
+   - Toda tela mostra "Fonte: <nome>, atualizado em <data>". Criar a página
+   "Sobre os dados" (fontes, limitações, avisos).
+   - Privacidade: não coletar, gravar nem enviar dado pessoal; sem cookies de
+   rastreio, sem login, sem analytics. Usar só dados agregados.
+   - Banco de dados obrigatório: criar esquema com no mínimo 3 tabelas
+   relacionadas (PK e FK) e script de criação e carga (migrations ou seed). O
+   servidor consulta as APIs, grava o resultado no banco com data de coleta
+   (cache) e o front-end lê do banco. Guardar histórico para gráficos de
+   tendência. Só dados públicos e agregados, sem dado pessoal. Mostrar o esquema
+   no README. Para rodar localmente, SQLite; para publicar, banco persistente
+   (PostgreSQL ou Firestore). Informe qual banco escolheu e por quê.
+   - Aviso fixo no rodapé: "Informativo. Não substitui atendimento de saúde.
+   Emergência: SAMU 192."
+   - Chaves e segredos só no servidor, por variável de ambiente; nunca no frontend nem no repositório.
+   - Toda tela trata carregando, vazio e erro. Código simples, com comentários
+   onde houver regra de negócio.
+   - Entregar README com: problema, fontes (URL, nível, exemplo de resposta),
+   como rodar, decisões e limitações conhecidas.
+   SISTEMA: Cofre Aberto. Painel de transferências federais para a saúde de um
+   município.
+   PÚBLICO: conselheiros de saúde, vereadores, imprensa, cidadãos.
+   STACK: React + servidor Node (OBRIGATÓRIO: a chave da API fica só no
+   servidor, em variável de ambiente PORTAL_TRANSPARENCIA_KEY).
+   DADOS (testar antes):
+   - API do Portal da Transparência: base
+   https://api.portaldatransparencia.gov.br/api-de-dados, chave enviada no
+   cabeçalho "chave-api-dados". A dupla se cadastra e obtém a chave. Consulte o
+   Swagger da API e me mostre quais endpoints trazem transferências ou despesas
+   por município e função "saúde", com parâmetros e limites de requisição. Não
+   invente endpoints.
+   - População: API Agregados do IBGE; municípios: Localidades.
+   TELAS DO MVP:
+   1) Busca de município e ano.
+   2) Resumo: total recebido no ano, valor por habitante, e comparação com a
+   mediana de municípios do mesmo porte (faixas de população definidas na tela).
+   3) Detalhe: gráfico mensal e tabela por programa ou ação, ordenada pelo maior
+   valor.
+   4) Exportar tabela em CSV.
+   5) Glossário: "fundo a fundo", "emenda parlamentar", "bloco de
+   financiamento", em linguagem simples (textos de fonte oficial).
+   REGRAS: cache no servidor por 24 h e tratamento do limite de requisições
+   (mostrar mensagem amigável); formatar valores em reais (R$); não sugerir
+   irregularidade a partir de comparações, apenas mostrar os dados.
+   CRITÉRIOS DE ACEITE: a chave não aparece em nenhuma requisição do navegador
+   nem no repositório (.env no .gitignore); total confere com a fonte em um
+   município de teste.
+   FORA DO ESCOPO: denúncias, login, outros ministérios.
+   ```
+
+2. `pode seguir pelo modo 1, ja cadastrei a chave`
+3. `adicione e configure um database (da sua escolha) para que faça integração com o sistema`
+4. `Enable Cloud SQL in region us-west1` *(confirmação de provisionamento do banco)*
+5. `remova a autenticação opcional com o google, o site não utiliza e nem pode utilizar informações pessoais`
+6. `o plano B (json) foi implementado?`
+7. `a exportação com csv está implementada e funcionando?`
+8. `adicione um valor válido nessa váriavel` *(com captura do modal da variável `DATABASE_PATH`)*
+9. `retorne ao primeiro prompt desta conversa e verifique que tudo o que foi pedido esta integrado, caso não, faça ou corrija`
+10. `o sistema está fazendo cache no banco de dados com as informações das cidade já pesquisadas na seção?`
+11. `está respeitando o limite de requisições?`
+12. `a chave da api não deve parecer em nenhum lugar fora das variáveis de ambiente, este quesito esta correto?`
+13. `fui verificar o sistema em todos os dispositivos e no tablet ficou os números um atropelando o outro, não está correto, peço que refaça. Deixe a fonte menor ou adote uma medida parecida com a de mobile` *(com captura da visualização em tablet)*
+14. `adicione no arquivo README.md os prompts utilizados nessa conversa, juntamente de uma seção pra eles`
+

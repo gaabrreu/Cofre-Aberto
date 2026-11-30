@@ -56,11 +56,11 @@ export function SummarySection({ dados }: SummarySectionProps) {
         </div>
       </div>
 
-      {/* Grade de 3 KPIs principais sem cartões aninhados */}
-      <div className="grid grid-cols-1 md:grid-cols-3 bg-white border border-slate-200 rounded-xl divide-y md:divide-y-0 md:divide-x divide-slate-200">
-        <div className="p-5 sm:p-6">
+      {/* Grade de 3 KPIs principais sem cartões aninhados (empilhada no mobile e tablet) */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 bg-white border border-slate-200 rounded-xl divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+        <div className="min-w-0 p-5 sm:p-6">
           <p className="text-sm font-medium text-slate-600">Total recebido no ano (Saúde)</p>
-          <p className="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 font-mono-num">
+          <p className="mt-2 text-2xl lg:text-xl xl:text-2xl font-bold text-slate-900 font-mono-num tracking-tight">
             {formatarBRL(totalCentavos)}
           </p>
           <p className="mt-2 text-xs text-slate-600">
@@ -68,9 +68,9 @@ export function SummarySection({ dados }: SummarySectionProps) {
           </p>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="min-w-0 p-5 sm:p-6">
           <p className="text-sm font-medium text-slate-600">Valor por habitante</p>
-          <p className="mt-2 text-2xl sm:text-3xl font-bold text-teal-900 font-mono-num">
+          <p className="mt-2 text-2xl lg:text-xl xl:text-2xl font-bold text-teal-900 font-mono-num tracking-tight">
             {perCapitaCentavos !== null ? `${formatarBRL(perCapitaCentavos)}/hab.` : 'Indisponível'}
           </p>
           <p className="mt-2 text-xs text-slate-600">
@@ -78,9 +78,9 @@ export function SummarySection({ dados }: SummarySectionProps) {
           </p>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="min-w-0 p-5 sm:p-6">
           <p className="text-sm font-medium text-slate-600">Mediana do mesmo porte populacional</p>
-          <p className="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 font-mono-num">
+          <p className="mt-2 text-2xl lg:text-xl xl:text-2xl font-bold text-slate-900 font-mono-num tracking-tight">
             {comparacao?.medianaPerCapitaCentavos !== null && comparacao?.medianaPerCapitaCentavos !== undefined
               ? `${formatarBRL(comparacao.medianaPerCapitaCentavos)}/hab.`
               : 'Indisponível'}
@@ -131,7 +131,7 @@ export function SummarySection({ dados }: SummarySectionProps) {
                   </span>
                   <p className="text-xs text-slate-600">{faixa.descricao}</p>
                   {selecionada && (
-                    <p className="pt-1 text-xs font-semibold text-teal-800 whitespace-nowrap">
+                    <p className="pt-1 text-xs font-semibold text-teal-800">
                       Faixa do município selecionado
                     </p>
                   )}

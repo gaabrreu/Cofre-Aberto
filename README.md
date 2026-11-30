@@ -143,5 +143,3 @@ municipios (PK: codigo_ibge)
 - **Privacidade:** sem login, sem cookies de rastreio, sem analytics e sem coleta/armazenamento de dados pessoais.
 
 ---
-
-> **Aviso:** Informativo. Não substitui atendimento de saúde. Emergência: SAMU 192.

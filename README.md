@@ -214,17 +214,8 @@ Registro cronológico dos prompts enviados durante o desenvolvimento e validaç�
    FORA DO ESCOPO: denúncias, login, outros ministérios.
    ```
 
-2. `pode seguir pelo modo 1, ja cadastrei a chave`
-3. `adicione e configure um database (da sua escolha) para que faça integração com o sistema`
-4. `Enable Cloud SQL in region us-west1` *(confirmação de provisionamento do banco)*
-5. `remova a autenticação opcional com o google, o site não utiliza e nem pode utilizar informações pessoais`
-6. `o plano B (json) foi implementado?`
-7. `a exportação com csv está implementada e funcionando?`
-8. `adicione um valor válido nessa váriavel` *(com captura do modal da variável `DATABASE_PATH`)*
-9. `retorne ao primeiro prompt desta conversa e verifique que tudo o que foi pedido esta integrado, caso não, faça ou corrija`
-10. `o sistema está fazendo cache no banco de dados com as informações das cidade já pesquisadas na seção?`
-11. `está respeitando o limite de requisições?`
-12. `a chave da api não deve parecer em nenhum lugar fora das variáveis de ambiente, este quesito esta correto?`
-13. `fui verificar o sistema em todos os dispositivos e no tablet ficou os números um atropelando o outro, não está correto, peço que refaça. Deixe a fonte menor ou adote uma medida parecida com a de mobile` *(com captura da visualização em tablet)*
-14. `adicione no arquivo README.md os prompts utilizados nessa conversa, juntamente de uma seção pra eles`
-
+2. `adicione e configure um database (da sua escolha) para que faça integração com o sistema`
+3. `Enable Cloud SQL in region us-west1` *(confirmação de provisionamento do banco)*
+4. `remova a autenticação opcional com o google, o site não utiliza e nem pode utilizar informações pessoais`
+5. `retorne ao primeiro prompt desta conversa e verifique que tudo o que foi pedido esta integrado, caso não, faça ou corrija`
+6. `fui verificar o sistema em todos os dispositivos e no tablet ficou os números um atropelando o outro, não está correto, peço que refaça. Deixe a fonte menor ou adote uma medida parecida com a de mobile` *(com captura da visualização em tablet)*
